@@ -387,3 +387,20 @@ ul.clean li + li {
     text-decoration: none;
   }
 }
+
+/* Readable navigation and predictable reflow on small screens. */
+nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.site-header { background: var(--paper); }
+a { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .site-header { position: static; }
+  nav a { min-height: 44px; line-height: 1.35; }
+  nav ul { gap: 0.1rem 0.85rem; }
+  main, h1, h2, h3 { scroll-margin-top: 1rem; }
+  .table-wrap { max-width: 100%; }
+}
+@media print {
+  .grid { display: grid; }
+  .card { break-inside: avoid; }
+}
